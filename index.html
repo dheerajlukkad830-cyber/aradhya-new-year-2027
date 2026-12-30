@@ -150,25 +150,65 @@ h1{font-size:clamp(2.55rem,7.5vw,6rem);font-weight:800;line-height:1.02;letter-s
 .toast.celebrated .flute:first-child{transform:translateX(-12px) rotate(-8deg)}
 .toast.celebrated .flute:last-child{transform:translateX(12px) rotate(8deg)}
 @media(max-width:600px){.rocket-cluster{height:195px}.toast{gap:7px!important}.toast .toast-note{width:29vw!important;min-width:100px;padding:12px 9px!important;font-size:.8rem}.toast .toast-note p{font-size:.72rem}.toast .toastcopy{font-size:.85rem}.toast .flute{width:clamp(34px,11vw,52px)}}
+
+/* Rocket frame: robust HTML rocket bodies, visible before each sequential launch */
+.rocket-sequence{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.rocket-cluster{position:relative;width:min(330px,82vw);height:255px;display:flex;align-items:flex-end;justify-content:center;gap:23px;padding-bottom:48px;filter:drop-shadow(0 0 16px #d8a4ff66)}
+.rocket-html{position:relative;display:block;width:45px;height:116px;border:3px solid #edc56f;border-radius:9px 9px 7px 7px;z-index:2;transform-origin:center bottom;opacity:1}
+.rocket-html:before{content:"";position:absolute;left:50%;top:-31px;transform:translateX(-50%);width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-bottom:32px solid var(--nose)}
+.rocket-html:after{content:"✦";position:absolute;left:0;right:0;top:35px;text-align:center;color:#ffe9ad;font-size:21px;text-shadow:0 0 10px #ffe4a0}
+.rocket-one{--nose:#a88ac4;background:linear-gradient(90deg,#40235f,#8052a5 48%,#4d2c70)}
+.rocket-two{--nose:#d65b75;width:49px;height:145px;background:linear-gradient(90deg,#772d4d,#bd4c6c 50%,#7c2f50)}
+.rocket-three{--nose:#9273b3;background:repeating-linear-gradient(0deg,#4b2d6b 0 13px,#e9bd65 13px 19px)}
+.rocket-html .rocket-flame{position:absolute;bottom:-27px;left:50%;width:17px;height:29px;transform:translateX(-50%);background:linear-gradient(#fff4bd,#ff9d43,transparent);clip-path:polygon(50% 100%,0 0,100% 0);opacity:0;filter:drop-shadow(0 0 8px #ffbd63)}
+.rocket-bow{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);color:#f4d080;font-size:31px;text-shadow:0 0 14px #e8bd67}
+.rocket-caption{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#f1d18b;opacity:.85}
+.scene.active .rocket-one{animation:htmlRocketLaunch 2.4s cubic-bezier(.25,.7,.25,1) 1.2s forwards}
+.scene.active .rocket-two{animation:htmlRocketLaunch 2.4s cubic-bezier(.25,.7,.25,1) 4.1s forwards}
+.scene.active .rocket-three{animation:htmlRocketLaunch 2.4s cubic-bezier(.25,.7,.25,1) 7s forwards}
+.scene.active .rocket-one .rocket-flame{animation:flameOn .55s ease 1.2s 3}
+.scene.active .rocket-two .rocket-flame{animation:flameOn .55s ease 4.1s 3}
+.scene.active .rocket-three .rocket-flame{animation:flameOn .55s ease 7s 3}
+@keyframes htmlRocketLaunch{0%{opacity:1;transform:translateY(0) rotate(0) scale(1)}10%{opacity:1}68%{opacity:1;transform:translateY(-47vh) rotate(0) scale(.8)}100%{opacity:0;transform:translateY(-58vh) rotate(0) scale(.68)}}
+@keyframes flameOn{0%,100%{opacity:0}45%{opacity:1}}
+/* Cheers: attract both flutes to the same centre point, clink, then move the pair right */
+.toast{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:clamp(10px,2vw,30px)!important;width:min(1040px,100%)!important;min-height:360px}
+.toast .toast-note{order:1;flex:0 1 28%;width:auto!important;min-width:125px;max-width:250px;min-height:160px;position:relative!important;left:auto!important;top:auto!important;transform:translateX(-15px) rotate(-2deg)!important;opacity:0;visibility:hidden;transition:opacity .8s ease,transform .8s ease,visibility .8s}
+.toastcopy{order:2;flex:1;min-width:0;max-width:390px!important;text-align:center}
+.toast .glasses{order:3;flex:0 0 auto;display:flex;align-items:center;gap:12px;transform:translateX(0);transition:transform 1.25s cubic-bezier(.2,.75,.2,1);animation:none!important}
+.toast .flute{width:clamp(42px,6vw,70px);height:auto;transform:translateX(0) rotate(0);transition:transform .65s cubic-bezier(.2,.75,.2,1);animation:none!important}
+.toast.cheers .flute:first-child{transform:translateX(17px) rotate(9deg)}
+.toast.cheers .flute:last-child{transform:translateX(-17px) rotate(-9deg)}
+.toast.celebrated .glasses{transform:translateX(24px)}
+.toast.celebrated .flute:first-child{transform:translateX(0) rotate(0)}
+.toast.celebrated .flute:last-child{transform:translateX(0) rotate(0)}
+.toast.celebrated .toast-note{opacity:1;visibility:visible;transform:translateX(0) rotate(-2deg)!important}
+@media(max-width:600px){.rocket-cluster{height:225px;gap:14px}.rocket-html{width:39px;height:105px}.rocket-two{width:43px;height:130px}.rocket-html:before{border-left-width:19px;border-right-width:19px}.toast{gap:7px!important;padding-left:3vw!important;padding-right:3vw!important}.toast .toast-note{min-width:100px;flex-basis:29%;padding:12px 9px!important;font-size:.78rem}.toast .toast-note p{font-size:.72rem}.toastcopy{font-size:.8rem}.toastcopy .heading{font-size:clamp(1rem,4vw,1.45rem)}.toast .glasses{gap:3px}.toast .flute{width:clamp(32px,9vw,47px)}.toast.celebrated .glasses{transform:translateX(9px)}}
+.final .inner{width:min(760px,100%);max-height:calc(100vh - 36px);overflow:visible;padding:12px 0}
+.finalwords{line-height:1.28}
+.final .line{overflow:visible;white-space:normal}
+.final .closing{max-width:620px;margin-left:auto;margin-right:auto}
 </style></head><body><div id="sky"></div><canvas id="fireworks"></canvas><div id="dust"></div><main id="stage">
 <section class="scene active" data-time="9000"><span class="from line">FROM DAKSH</span><div class="inner"><h1><span class="line">Happy New Year,</span><span class="line serif">Aradhya</span></h1><p class="sub"><span class="line">I wanted to be the first to wish you this</span><span class="line">year, because my 2027 starts with you.</span></p></div></section>
 <section class="scene" data-time="5900"><div class="inner lantern-wrap"><div class="lantern-title line">I wrote you something</div><div class="sky-lantern"></div><div class="lantern-hint line">Watch where it goes ✨</div></div></section>
 <section class="scene" data-time="3200"><div class="inner skybursts"><i class="skyburst" style="--left:29%;--wait:0s"></i><i class="skyburst" style="--left:61%;--wait:.55s"></i><i class="skyburst" style="--left:45%;top:34%;--wait:1.1s"></i><i class="skyburst" style="--left:75%;top:57%;--wait:1.5s"></i></div></section>
 <section class="scene" data-time="18000"><div class="inner letter"><h2 class="line">A note for you</h2><p class="type-line" data-text="Aradhya, thank you for making 2026 so happy."></p><p class="type-line" data-text="Loving you is my favourite thing in the world."></p><p class="type-line" data-text="In 2027 I just want more of us, same"></p><p class="type-line" data-text="love, and me right next to you."></p><div class="signature type-line" data-text="— Daksh"></div><p class="ps type-line" data-text="P.S. I sent three more wishes up with it, just..."></p></div></section>
-<section class="scene" data-time="10000"><div class="inner rocket-sequence">
-<div class="rocket-cluster"><svg viewBox="0 0 300 220" role="img" aria-label="Three tied decorative rockets">
-<g class="rocket-string"><path d="M150 174L72 88M150 174L150 48M150 174L228 88" fill="none" stroke="#e8bd67" stroke-width="3"/><path d="M142 178Q150 162 158 178Q150 190 142 178Z" fill="#e8bd67"/><path d="M150 174Q134 184 125 170Q139 165 150 174Q161 165 175 170Q166 184 150 174Z" fill="#f1cc7b"/></g>
-<g class="rocket-svg rocket-left"><path d="M52 88L70 54L91 88Z" fill="#b49ad2"/><rect x="51" y="85" width="42" height="86" rx="7" fill="#70429b" stroke="#f0c66f" stroke-width="4"/><path d="M51 101H93M51 151H93" stroke="#f0c66f" stroke-width="7"/><path d="M72 115l5 9-10 0z" fill="#ffe5a1"/><path d="M60 171L72 190L84 171Z" fill="#e7b85f"/></g>
-<g class="rocket-svg rocket-mid"><path d="M130 45L150 8L170 45Z" fill="#e06b83"/><rect x="128" y="42" width="44" height="119" rx="7" fill="#b74768" stroke="#f5d17d" stroke-width="4"/><path d="M128 58H172M128 143H172" stroke="#f0c66f" stroke-width="8"/><path d="M150 78l5 9-10 0z" fill="#ffe5a1"/><path d="M137 161L150 190L163 161Z" fill="#e7b85f"/></g>
-<g class="rocket-svg rocket-right"><path d="M209 88L229 54L249 88Z" fill="#a18ac5"/><rect x="208" y="85" width="42" height="86" rx="7" fill="#563779" stroke="#f0c66f" stroke-width="4"/><path d="M208 100L250 114M208 123L250 137M208 146L250 160" stroke="#f0c66f" stroke-width="7"/><path d="M229 115l5 9-10 0z" fill="#ffe5a1"/><path d="M217 171L229 190L241 171Z" fill="#e7b85f"/></g>
-</svg></div></div></section>
+<section class="scene" data-time="14500"><div class="inner rocket-sequence">
+<div class="rocket-cluster" aria-label="Three decorative fireworks rockets">
+<div class="rocket-html rocket-one"><i class="rocket-flame"></i></div>
+<div class="rocket-html rocket-two"><i class="rocket-flame"></i></div>
+<div class="rocket-html rocket-three"><i class="rocket-flame"></i></div>
+<div class="rocket-bow">✦</div>
+</div>
+<div class="rocket-caption">Three wishes for the year ahead</div>
+</div></section>
 <section class="scene" data-time="16000"><div class="inner promise-page"><div class="promise-heading">Three promises for 2027</div><div class="promise-stack">
 <div class="paper promise-note">Choosing you, every day</div>
 <div class="paper promise-note">Building our future together</div>
 <div class="paper promise-note">Cheering loudest for you</div>
 </div></div></section>
 
-<section class="scene" data-time="8500"><div class="inner toast">
+<section class="scene" data-time="12500"><div class="inner toast">
 <div class="toast-note"><div class="toast-note-title">A little note for you</div><p>Here's to every lovely moment waiting for us in 2027.</p><span>— Daksh ♥</span></div>
 <div class="toastcopy"><div class="heading"><span class="line">My first toast of 2027</span><span class="line serif">is to you, Aradhya.</span></div></div>
 <div class="glasses">
@@ -176,7 +216,7 @@ h1{font-size:clamp(2.55rem,7.5vw,6rem);font-weight:800;line-height:1.02;letter-s
 <svg class="flute" viewBox="0 0 70 190" aria-label="Champagne flute"><path d="M12 8H58L52 86Q49 105 35 110Q21 105 18 86Z" fill="none" stroke="#f8f2e7" stroke-width="2.5"/><path d="M18 48H53L49 86Q46 101 35 104Q24 101 21 86Z" fill="#f4b94f" opacity=".9"/><path d="M35 110V174M20 178H50" stroke="#f8f2e7" stroke-width="2.5" stroke-linecap="round"/></svg>
 </div></div></section>
 <section class="scene" data-time="9500"><div class="inner"><div class="manifest"><div class="line" style="font-size:.58rem;letter-spacing:.25em;color:#e8c47d;font-weight:700">WHAT I'M MANIFESTING</div><div class="heading line">More of these, <span class="serif">in 2027</span></div><div class="wishcard">💌</div><div class="heart">♥</div></div><div class="photos"><div class="polaroid"><img src="assets/couple-1.jpg" alt="Couple memory one"></div><div class="polaroid"><img src="assets/couple-2.jpg" alt="Couple memory two"></div><div class="polaroid"><img src="assets/couple-3.jpg" alt="Couple memory three"></div><div class="polaroid"><img src="assets/couple-4.jpg" alt="Couple memory four"></div></div></div></section>
-<section class="scene final" data-time="10500"><div class="inner"><div class="finalwords"><span class="line">Every wish,</span><span class="line">every promise,</span><span class="line">every dream,</span><span class="line">every moment…</span></div><p class="line closing">...and they all lead back to you.</p><div class="finalbig line">You are my 2027.</div><div class="finalLove line">You are my love.</div><p class="line closing">Walking into 2027 by your side<br>is the best thing on my list.</p><div class="finalsig line">— Daksh</div></div></section>
+<section class="scene final" data-time="26000"><div class="inner"><div class="finalwords"><span class="line">Every wish,</span><span class="line">every promise,</span><span class="line">every dream,</span><span class="line">every moment…</span></div><p class="line closing">...and they all lead back to you.</p><div class="finalbig line">You are my 2027.</div><div class="finalLove line">You are my love.</div><p class="line closing">Walking into 2027 by your side<br>is the best thing on my list.</p><div class="finalsig line">— Daksh</div></div></section>
 </main>
 <script>
 const dust=document.getElementById('dust');for(let i=0;i<78;i++){const d=document.createElement('i');d.className='dust';d.style.left=Math.random()*100+'%';d.style.top=Math.random()*100+'%';d.style.setProperty('--dur',(5+Math.random()*8)+'s');d.style.setProperty('--dx',(Math.random()*45-22)+'px');d.style.setProperty('--dy',(Math.random()*-60-8)+'px');d.style.opacity=.15+Math.random()*.55;dust.appendChild(d)}
@@ -189,7 +229,7 @@ function burst(x,y,count=72){for(let i=0;i<count;i++){const a=Math.PI*2*i/count+
 function fireLoop(){if(!fwRunning)return;ctx.clearRect(0,0,innerWidth,innerHeight);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.018;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle='hsl('+p.h+' 95% 78%)';ctx.shadowBlur=12;ctx.shadowColor='hsl('+p.h+' 95% 70%)';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;ctx.shadowBlur=0;fwRAF=requestAnimationFrame(fireLoop)}
 function startFireworks(){fwRunning=true;cancelAnimationFrame(fwRAF);particles=[];fireLoop();const launch=()=>{burst(innerWidth*(.28+Math.random()*.44),innerHeight*(.27+Math.random()*.32),64+Math.floor(Math.random()*28))};launch();const a=setInterval(launch,680);setTimeout(()=>{clearInterval(a);fwRunning=false;cancelAnimationFrame(fwRAF);ctx.clearRect(0,0,innerWidth,innerHeight)},2850)}
 let typeTimers=[];function typeNote(){typeTimers.forEach(clearTimeout);typeTimers=[];const lines=[...scenes[index].querySelectorAll('.type-line')];let delay=850;lines.forEach(el=>{const words=(el.dataset.text||'').trim().split(/\s+/);el.textContent='';words.forEach((word,wi)=>{const id=setTimeout(()=>{el.textContent+=(wi?' ':'')+word;},delay);typeTimers.push(id);delay+=190;});delay+=480;});}let rocketTimers=[];function startPromisePage(){rocketTimers.forEach(clearTimeout);rocketTimers=[];const notes=[...scenes[5].querySelectorAll('.promise-note')];notes.forEach(n=>{n.classList.remove('promise-visible','promise-leaving')});notes.forEach((el,i)=>{const at=500+i*5000;rocketTimers.push(setTimeout(()=>{notes.forEach(n=>n.classList.remove('promise-visible'));el.classList.add('promise-visible')},at));rocketTimers.push(setTimeout(()=>el.classList.remove('promise-visible'),at+4400))})}
-let toastTimers=[];function startToast(){const toast=scenes[6].querySelector('.toast');toast.classList.remove('celebrated');toastTimers.forEach(clearTimeout);toastTimers=[];toastTimers.push(setTimeout(()=>toast.classList.add('celebrated'),2400))}
-function show(n){clearTimeout(timer);typeTimers.forEach(clearTimeout);rocketTimers.forEach(clearTimeout);toastTimers.forEach(clearTimeout);scenes[index].classList.remove('active');index=(n+scenes.length)%scenes.length;if(scenes[index].classList.contains('skipped')){show(index+1);return}scenes[index].classList.add('active');sky.classList.toggle('sunset',index===8);if(index===2||index===3)startFireworks();if(index===3)typeNote();if(index===5)startPromisePage();if(index===6)startToast();timer=setTimeout(()=>show(index+1),Number(scenes[index].dataset.time)||5000)}
+let toastTimers=[];function startToast(){const toast=scenes[6].querySelector('.toast');toast.classList.remove('cheers','celebrated');toastTimers.forEach(clearTimeout);toastTimers=[];toastTimers.push(setTimeout(()=>toast.classList.add('cheers'),450));toastTimers.push(setTimeout(()=>{toast.classList.remove('cheers');toast.classList.add('celebrated')},1900))}
+function show(n){clearTimeout(timer);typeTimers.forEach(clearTimeout);rocketTimers.forEach(clearTimeout);toastTimers.forEach(clearTimeout);scenes[index].classList.remove('active');index=(n+scenes.length)%scenes.length;if(scenes[index].classList.contains('skipped')){show(index+1);return}scenes[index].classList.add('active');sky.classList.toggle('sunset',index===8);if(index===2||index===3||index===4)startFireworks();if(index===3)typeNote();if(index===5)startPromisePage();if(index===6)startToast();timer=setTimeout(()=>show(index+1),Number(scenes[index].dataset.time)||5000)}
 timer=setTimeout(()=>show(1),Number(scenes[0].dataset.time));
 </script></body></html>
