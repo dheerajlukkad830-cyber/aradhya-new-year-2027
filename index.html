@@ -118,6 +118,11 @@ h1{font-size:clamp(2.55rem,7.5vw,6rem);font-weight:800;line-height:1.02;letter-s
 .toast-note span{display:block;color:#c65a62;font:1.1rem 'DM Sans';margin-top:5px}
 .toast.celebrated .toast-note{opacity:1;visibility:visible;transform:translate(-50%,0) rotate(-3deg)}
 @media(max-width:600px){.rocket-cluster{height:190px}.promise-reveal{height:160px}.toast.celebrated .flute:first-child{transform:translateX(-55px) rotate(-10deg)}.toast.celebrated .flute:last-child{transform:translateX(55px) rotate(10deg)}.toast-note{top:72%}}
+
+.toast:not(.celebrated) .flute:first-child{animation:cheersLeft 1.55s ease-in-out 1 forwards}
+.toast:not(.celebrated) .flute:last-child{animation:cheersRight 1.55s ease-in-out 1 forwards}
+@keyframes cheersLeft{0%,100%{transform:translateX(0) rotate(0)}48%,72%{transform:translateX(13px) rotate(9deg)}}
+@keyframes cheersRight{0%,100%{transform:translateX(0) rotate(0)}48%,72%{transform:translateX(-13px) rotate(-9deg)}}
 </style></head><body><div id="sky"></div><canvas id="fireworks"></canvas><div id="dust"></div><main id="stage">
 <section class="scene active" data-time="9000"><span class="from line">FROM DAKSH</span><div class="inner"><h1><span class="line">Happy New Year,</span><span class="line serif">Aradhya</span></h1><p class="sub"><span class="line">I wanted to be the first to wish you this</span><span class="line">year, because my 2027 starts with you.</span></p></div></section>
 <section class="scene" data-time="5900"><div class="inner lantern-wrap"><div class="lantern-title line">I wrote you something</div><div class="sky-lantern"></div><div class="lantern-hint line">Watch where it goes ✨</div></div></section>
